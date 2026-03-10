@@ -1,0 +1,30 @@
+@startuml
+title DFD Level 1
+
+actor "Оператор" as Operator
+rectangle "1. Регистрация автомобиля" as P1
+rectangle "2. Получение веса" as P2
+rectangle "3. Расчет разницы веса" as P3
+rectangle "4. Подтверждение операции" as P4
+
+rectangle "Весы" as Scales
+rectangle "Камера" as Camera
+
+database "База данных" as DB
+database "Журнал операций" as Logs
+
+Scales --> P2 : вес автомобиля
+Camera --> P1 : номер автомобиля
+
+P1 --> DB : запись автомобиля
+P2 --> DB : запись веса
+
+DB --> P3 : данные взвешивания
+P3 --> P4 : результат операции
+
+Operator --> P4 : подтверждение
+
+P4 --> DB : сохранение результата
+P4 --> Logs : запись события
+
+@enduml

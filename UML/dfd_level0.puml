@@ -1,0 +1,15 @@
+@startuml
+title DFD Level 0 — Контекстная диаграмма
+
+actor "Оператор" as Operator
+rectangle "Система учета автотранспорта" as System
+rectangle "Весовое оборудование" as Scales
+rectangle "Камера распознавания номеров" as Camera
+database "База данных" as DB
+
+Operator --> System : подтверждение операций
+Scales --> System : данные веса
+Camera --> System : номер автомобиля
+System --> DB : запись данных
+
+@enduml

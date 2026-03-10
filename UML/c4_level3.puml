@@ -1,0 +1,38 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Компонентная диаграмма Backend API
+
+Container_Boundary(api, "Backend API (FastAPI)") {
+
+Component(auth, "Сервис авторизации", "FastAPI", "Аутентификация операторов")
+
+Component(weightReceiver, "Модуль приема веса", "Python", "Получает данные от весов")
+
+Component(plateHandler, "Модуль обработки номеров", "Python", "Получает данные распознавания номера")
+
+Component(sessionManager, "Менеджер сессий взвешивания", "Python", "Управляет процессом взвешивания")
+
+Component(weightAnalysis, "Сервис анализа веса", "Python", "Определяет загрузку или разгрузку")
+
+Component(logging, "Сервис журналирования", "Python", "Записывает события системы")
+
+Component(repository, "Слой доступа к данным", "ORM", "Работа с базой данных")
+}
+
+ContainerDb(db, "База данных", "PostgreSQL")
+
+Rel(weightReceiver, sessionManager, "Передает вес")
+Rel(plateHandler, sessionManager, "Передает номер")
+
+Rel(sessionManager, weightAnalysis, "Передает данные взвешивания")
+
+Rel(weightAnalysis, repository, "Сохраняет результат")
+Rel(repository, db, "SQL")
+
+Rel(sessionManager, logging, "Записывает события")
+Rel(logging, db, "Сохраняет журнал")
+
+Rel(auth, repository, "Проверяет пользователей")
+
+@enduml

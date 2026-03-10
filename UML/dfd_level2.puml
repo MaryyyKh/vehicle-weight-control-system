@@ -1,0 +1,35 @@
+@startuml
+title DFD Level 2 — Процесс взвешивания
+
+rectangle "1. Получение веса въезда" as P1
+rectangle "2. Распознавание номера" as P2
+rectangle "3. Создание сессии взвешивания" as P3
+rectangle "4. Получение веса выезда" as P4
+rectangle "5. Расчет разницы веса" as P5
+rectangle "6. Подтверждение оператором" as P6
+
+rectangle "Весы" as Scales
+rectangle "Камера" as Camera
+
+database "База данных" as DB
+database "Журнал операций" as Logs
+
+Scales --> P1
+Camera --> P2
+
+P1 --> P3
+P2 --> P3
+
+P3 --> DB : сохранить сессию
+
+Scales --> P4
+
+DB --> P5 : данные взвешивания
+P4 --> P5
+
+P5 --> P6
+
+P6 --> DB : сохранить результат
+P6 --> Logs : запись журнала
+
+@enduml

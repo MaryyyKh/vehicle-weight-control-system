@@ -1,0 +1,51 @@
+@startuml
+entity Операторы {
++operator_id : int
+username : string
+password_hash : string
+full_name : string
+}
+
+entity Автомобили {
++vehicle_id : int
+plate_number : string
+}
+
+entity СессииВзвешивания {
++session_id : int
+vehicle_id : int
+operator_id : int
+entry_time : datetime
+exit_time : datetime
+}
+
+entity Взвешивания {
++weighing_id : int
+session_id : int
+weight_value : float
+measurement_type : string
+}
+
+entity Результаты {
++result_id : int
+session_id : int
+weight_entry : float
+weight_exit : float
+difference : float
+operation_type : string
+}
+
+entity Журнал {
++log_id : int
+operator_id : int
+action : string
+timestamp : datetime
+}
+
+Операторы ||--o{ СессииВзвешивания
+Автомобили ||--o{ СессииВзвешивания
+СессииВзвешивания ||--o{ Взвешивания
+СессииВзвешивания ||--|| Результаты
+Операторы ||--o{ Журнал
+
+@enduml

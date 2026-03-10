@@ -1,0 +1,30 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Контейнерная диаграмма системы учета автотранспорта
+
+Person(operator, "Оператор", "Работает с системой")
+
+System_Boundary(system, "Система учета автотранспорта") {
+
+Container(web, "Веб-интерфейс", "JavaScript / HTML", "Интерфейс оператора для просмотра и подтверждения данных")
+
+Container(api, "Backend API", "FastAPI (Python)", "Обработка данных взвешивания и бизнес-логика")
+
+ContainerDb(db, "База данных", "PostgreSQL", "Хранение автомобилей, взвешиваний и журналов")
+
+Container(integration, "Сервис интеграции оборудования", "Python", "Получение данных от весов и камер")
+}
+
+System_Ext(scales, "Весовое оборудование")
+System_Ext(camera, "Камера распознавания номеров")
+
+Rel(operator, web, "Использует")
+Rel(web, api, "HTTP API")
+Rel(api, db, "Чтение/запись")
+Rel(integration, api, "Передает данные")
+
+Rel(scales, integration, "Передает вес")
+Rel(camera, integration, "Передает номер")
+
+@enduml
